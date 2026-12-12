@@ -1,0 +1,176 @@
+﻿journey_id,source,interval_s,interval_known,adjusted_exists,raw_max_ppm,max_ppm,mean_ppm,flag_10ppm,flag_capped,zero_count,missing_count,sample_count,n_samples_is_100,graph_table_agree,segment_limit_note,duration_s,file
+1_1,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,84,0,84,False,,,830.0,1_1_table
+1_2,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,79,0,79,False,,,780.0,1_2_table
+1_3,extensionless,10.0,True,False,626.0,626.0,53.57142857142857,True,False,6,1,14,False,,,140.0,1_3_table
+1_4,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,58,0,58,False,,,570.0,1_4_table
+1_5,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,48,0,48,False,,,470.0,1_5_table
+2_36,xlsx,,False,False,2.0,2.0,0.13157894736842105,False,False,34,0,38,False,,,,2_36_table.xlsx
+2_39,xlsx,,False,False,1.0,1.0,0.01639344262295082,False,False,60,0,61,False,,,,2_39_table.xlsx
+2_42,xlsx,,False,False,19.0,19.0,5.336633663366337,True,False,18,0,101,False,,,,2_42_table.xlsx
+2_45,xlsx,,False,False,1.0,1.0,0.4936708860759494,False,False,40,21,79,False,,,,2_45_table.xlsx
+2_47,xlsx,,False,False,3.0,3.0,0.61,False,False,42,0,100,True,True,100-sample segment; graph/table agreement does not establish full journey length.,,2_47_table.xlsx
+3_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,10,0,10,False,,,90.0,3_1_table.csv
+3_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,11,0,11,False,,,100.0,3_2_table.csv
+3_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,10,0,10,False,,,90.0,3_3_table.csv
+4_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,75,0,75,False,,,740.0,4_1_table.csv
+4_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,74,0,74,False,,,730.0,4_2_table.csv
+4_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,True,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_3_table.csv
+4_4,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_4_table.csv
+4_5,csv,10.0,True,False,21.0,21.0,11.795454545454545,True,False,1,0,44,False,,,430.0,4_5_table.csv
+4_6,csv,10.0,True,False,0.0,0.0,0.0,False,False,21,0,21,False,,,200.0,4_6_table.csv
+4_7,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_7_table.csv
+4_8,csv,10.0,True,False,0.0,0.0,0.0,False,False,62,0,62,False,,,610.0,4_8_graph.csv
+4_9,csv,10.0,True,False,1.0,1.0,0.038461538461538464,False,False,50,0,52,False,,,510.0,4_9_table.csv
+4_10,csv,10.0,True,False,13.0,13.0,0.2711864406779661,True,False,57,0,59,False,,,580.0,4_10_table.csv
+4_11,csv,10.0,True,False,9.0,9.0,0.4107142857142857,False,False,51,0,56,False,,,550.0,4_11_table.csv
+4_12,csv,10.0,True,False,7.0,7.0,0.2413793103448276,False,False,52,0,58,False,,,570.0,4_12_table.csv
+4_13,csv,10.0,True,False,0.0,0.0,0.0,False,False,63,0,63,False,,,620.0,4_13_table.csv
+4_14,csv,10.0,True,False,12.0,12.0,1.5789473684210527,True,False,14,0,19,False,,,180.0,4_14_table.csv
+4_15,csv,10.0,True,False,8.0,8.0,0.08,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_15_table.csv
+4_16,csv,10.0,True,False,5.0,5.0,0.35,False,False,17,0,20,False,,,190.0,4_16_table.csv
+4_17,easylog,,False,False,15.5,15.5,0.4595375722543353,True,False,150,0,173,False,,,,4_17_table_Easylog.csv
+4_18,csv,10.0,True,False,0.0,0.0,0.0,False,False,85,0,85,False,,,840.0,4_18_table.csv
+4_19,csv,10.0,True,False,57.0,57.0,1.4878048780487805,True,False,60,0,82,False,,,810.0,4_19_table.csv
+4_20,easylog,,False,False,13.5,13.5,0.32558139534883723,True,False,78,0,86,False,,,,4_20_table_Easylog.csv
+4_21,easylog,,False,False,15.0,15.0,0.34523809523809523,True,False,79,0,84,False,,,,4_21_table_Easylog.csv
+4_22,csv,10.0,True,False,3.0,3.0,1.1219512195121952,False,False,3,0,41,False,,,400.0,4_22_table.csv
+4_23,csv,10.0,True,False,6.0,6.0,1.24,False,False,50,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_23_table.csv
+4_24,csv,10.0,True,False,0.0,0.0,0.0,False,False,89,0,89,False,,,880.0,4_24_table.csv
+4_25,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_25_table.csv
+4_26,csv,10.0,True,False,0.0,0.0,0.0,False,False,31,0,31,False,,,300.0,4_26_table.csv
+4_27,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,4_27_table.csv
+5_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,1,0,1,False,,,0.0,5_1_table.csv
+5_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,64,0,64,False,,,630.0,5_2_table.csv
+5_3,csv,10.0,True,False,1.0,1.0,0.030303030303030304,False,False,32,0,33,False,,,320.0,5_3_table.csv
+6_1,csv,10.0,True,False,2.0,2.0,1.15,False,False,1,0,60,False,,,590.0,6_1_table.csv
+6_2,csv,10.0,True,False,2.0,2.0,0.8651685393258427,False,False,29,0,89,False,,,880.0,6_2_table.csv
+6_3,csv,10.0,True,False,1.0,1.0,0.007692307692307693,False,False,129,0,130,False,,,1290.0,6_3_table.csv
+6_4,csv,10.0,True,False,2.0,2.0,0.29411764705882354,False,False,13,0,17,False,,,160.0,6_4_table.csv
+6_5,csv,10.0,True,False,0.0,0.0,0.0,False,False,57,0,57,False,,,560.0,6_5_table.csv
+6_6,csv,10.0,True,False,3.0,3.0,0.8552631578947368,False,False,28,0,76,False,,,750.0,6_6_table.csv
+6_7,csv,10.0,True,False,3.0,3.0,0.3870967741935484,False,False,268,0,372,False,,,3710.0,6_7_table.csv
+6_8,csv,10.0,True,False,0.0,0.0,0.0,False,False,190,0,190,False,,,1890.0,6_8_table.csv
+6_9,csv,10.0,True,False,4.0,4.0,0.6720430107526881,False,False,270,0,372,False,,,3710.0,6_9_table.csv
+6_10,csv,10.0,True,False,0.0,0.0,0.0,False,False,47,0,47,False,,,460.0,6_10_table.csv
+7_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,35,0,35,False,,,340.0,7_1_table.csv
+7_2,csv,10.0,True,False,110.0,110.0,1.6421052631578947,True,False,90,0,95,False,,,940.0,7_2_table.csv
+7_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,True,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_3_table.csv
+7_4,csv,10.0,True,False,0.0,0.0,0.0,False,False,52,0,52,False,,,510.0,7_4_table.csv
+7_5,csv,10.0,True,False,0.0,0.0,0.0,False,False,52,0,52,False,,,510.0,7_5_table.csv
+7_6,csv,10.0,True,False,0.0,0.0,0.0,False,False,34,0,34,False,,,330.0,7_6_table.csv
+7_7,csv,10.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_7_table.csv
+7_8,csv,10.0,True,False,2.0,2.0,0.06,False,False,95,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_8_table.csv
+7_9,csv,10.0,True,False,6.0,6.0,0.28205128205128205,False,False,35,0,39,False,,,380.0,7_9_table.csv
+7_10,csv,10.0,True,False,5.0,5.0,0.18,False,False,91,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_10_table.csv
+7_11,csv,10.0,True,False,3.0,3.0,1.01,False,False,33,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_11_table.csv
+7_12,csv,10.0,True,False,1.0,1.0,0.02,False,False,98,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_12_table.csv
+7_13,csv,10.0,True,False,0.0,0.0,0.0,False,False,29,0,29,False,,,280.0,7_13_table.csv
+7_14,csv,10.0,True,False,3.0,3.0,0.41,False,False,66,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_14_table.csv
+7_15,csv,10.0,True,False,3.0,3.0,0.14,False,False,90,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_15_table.csv
+7_16,csv,10.0,True,False,5.0,5.0,0.2571428571428571,False,False,32,0,35,False,,,340.0,7_16_table.csv
+7_17,csv,10.0,True,False,3.0,3.0,0.88,False,False,45,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_17_table.csv
+7_18,csv,10.0,True,False,1.0,1.0,0.03,False,False,97,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_18_table.csv
+7_19,csv,10.0,True,False,1.0,1.0,0.01020408163265306,False,False,97,0,98,False,,,970.0,7_19_table.csv
+7_20,csv,10.0,True,False,1.0,1.0,0.01,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_20_table.csv
+7_21,csv,10.0,True,False,3.0,3.0,0.12,False,False,90,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,7_21_table.csv
+7_22,csv,10.0,True,False,1.0,1.0,0.014925373134328358,False,False,66,0,67,False,,,660.0,7_22_table.csv
+8_1,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,8_1_table.csv
+8_2,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,8_2_table.csv
+8_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,93,0,93,False,,,920.0,8_3_table.csv
+8_4,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,8_4_table.csv
+8_5,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,8_5_table_csv.csv
+8_6,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,8_6_table.csv
+9_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,230,0,230,False,,,2290.0,9_1_table.csv
+9_2,csv,10.0,True,False,1.0,1.0,0.05517241379310345,False,False,137,0,145,False,,,1440.0,9_2_table.csv
+10_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,124,0,124,False,,,1230.0,10_1_table.csv
+10_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,165,0,165,False,,,1640.0,10_2_table.csv
+10_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,185,0,185,False,,,1840.0,10_3_table.csv
+10_4,csv,10.0,True,False,1.0,1.0,0.13658536585365855,False,False,177,0,205,False,,,2040.0,10_4_table.csv
+10_5,csv,10.0,True,False,53.0,53.0,0.34782608695652173,True,False,202,0,207,False,,,2060.0,10_5_table.csv
+10_6,csv,10.0,True,False,6.0,6.0,0.8518518518518519,False,False,52,0,81,False,,,800.0,10_6_table.csv
+11_1,csv,,False,False,1.0,1.0,0.06666666666666667,False,False,28,0,30,False,,,,11_1_table.csv
+12_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,28,0,28,False,,,270.0,12_1_table.csv
+12_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,31,0,31,False,,,300.0,12_2_table.csv
+12_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,29,0,29,False,,,280.0,12_3_table.csv
+12_4,csv,10.0,True,False,0.0,0.0,0.0,False,False,27,0,27,False,,,260.0,12_4_table.csv
+12_5,csv,10.0,True,False,0.0,0.0,0.0,False,False,29,0,29,False,,,280.0,12_5_table.csv
+12_6,csv,10.0,True,False,0.0,0.0,0.0,False,False,19,0,19,False,,,180.0,12_6_table.csv
+12_7,csv,10.0,True,False,1.0,1.0,0.034482758620689655,False,False,28,0,29,False,,,280.0,12_7_table.csv
+12_8,csv,10.0,True,False,0.0,0.0,0.0,False,False,47,0,47,False,,,460.0,12_8_table.csv
+12_9,csv,10.0,True,False,2.0,2.0,0.06,False,False,48,0,50,False,,,490.0,12_9_table.csv
+12_10,csv,10.0,True,False,0.0,0.0,0.0,False,False,40,0,40,False,,,390.0,12_10_table.csv
+12_11,csv,10.0,True,False,10.0,10.0,0.5806451612903226,True,False,27,0,31,False,,,300.0,12_11_table.csv
+12_12,csv,10.0,True,False,1.0,1.0,0.027777777777777776,False,False,70,0,72,False,,,710.0,12_12_table.csv
+14_1,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_1_table.csv
+14_2,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_2_table.csv
+14_3,xlsx,1.0,True,False,0.0,0.0,0.0,False,False,6,0,6,False,,,5.0,14_3_table.xlsx
+14_4,csv,1.0,True,False,420.0,420.0,28.24,True,False,51,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_4_table.csv
+14_5,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_5_table.csv
+14_6,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_6_table.csv
+14_7,csv,1.0,True,False,0.0,0.0,0.0,False,False,63,0,63,False,,,62.0,14_7_table.csv
+14_8,csv,1.0,True,True,2000.0,999.0,61.69,True,True,0,0,100,True,True,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_8_table.csv
+14_9,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_9_table.csv
+14_10,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,14_10_table.csv
+14_11,csv,1.0,True,False,0.0,0.0,0.0,False,False,3,0,3,False,,,2.0,14_11_table.csv
+15_1,csv,10.0,True,False,2.0,2.0,0.06,False,False,95,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,15_1_table.csv
+15_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,105,0,105,False,,,1040.0,15_2_table.csv
+15_3,csv,10.0,True,False,1.0,1.0,0.03333333333333333,False,False,145,0,150,False,,,1490.0,15_3_table.csv
+15_4,csv,10.0,True,False,1.0,1.0,0.006993006993006993,False,False,142,0,143,False,,,1420.0,15_4_table.csv
+15_5,csv,10.0,True,False,5.0,5.0,0.11458333333333333,False,False,180,0,192,False,,,1910.0,15_5_table.csv
+15_6,csv,10.0,True,False,0.0,0.0,0.0,False,False,454,0,454,False,,,4530.0,15_6_table.csv
+16_1,csv,3.0,True,False,0.0,0.0,0.0,False,False,55,0,55,False,,,162.0,16_1_table.csv
+16_2,csv,10.0,True,False,83.0,83.0,3.5,True,False,41,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,16_2_table.csv
+17_1,csv,3.0,True,True,2000.0,999.0,192.17391304347825,True,True,5,0,46,False,,,135.0,17_1_table.csv
+18_1,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,30,0,30,False,,,290.0,18_1_table
+18_2,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,245,0,245,False,,,2440.0,18_2_table
+19_1,csv,1.0,True,False,0.0,0.0,0.0,False,False,700,0,700,False,,,699.0,19_1_table.csv
+20_1,csv,1.0,True,False,0.0,0.0,0.0,False,False,100,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,20_1_table.csv
+21_1,csv,10.0,True,False,2.0,2.0,0.02,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,21_1_table.csv
+21_2,csv,10.0,True,False,2000.0,999.0,10.04,True,True,97,0,100,True,True,100-sample segment; graph/table agreement does not establish full journey length.,990.0,21_2_table.csv
+21_3,csv,10.0,True,False,1.0,1.0,0.01,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,21_3_table.csv
+22_1,csv,10.0,True,False,1.0,1.0,0.01,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,22_1_table.csv
+22_2,csv,10.0,True,False,1.0,1.0,0.01,False,False,99,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,990.0,22_2_table.csv
+22_3,csv,10.0,True,False,0.0,0.0,0.0,False,False,96,0,96,False,,,950.0,22_3_table.csv
+22_4,csv,10.0,True,False,1.0,1.0,0.01098901098901099,False,False,90,0,91,False,,,900.0,22_4_table.csv
+24_1,extensionless,10.0,True,False,0.0,0.0,0.0,False,False,26,0,26,False,,,250.0,24_1_table
+25_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,248,0,248,False,,,2470.0,25_1_table.csv
+25_2,csv,10.0,True,False,0.0,0.0,0.0,False,False,245,0,245,False,,,2440.0,25_2_table.csv
+25_3,csv,10.0,True,False,1.0,1.0,0.012605042016806723,False,False,235,0,238,False,,,2370.0,25_3_table.csv
+25_4,csv,10.0,True,False,0.0,0.0,0.0,False,False,162,0,162,False,,,1610.0,25_4_table.csv
+25_5,csv,10.0,True,False,0.0,0.0,0.0,False,False,125,0,125,False,,,1240.0,25_5_table.csv
+25_6,csv,10.0,True,False,3.0,3.0,0.024844720496894408,False,False,159,0,161,False,,,1600.0,25_6_table.csv
+25_7,csv,10.0,True,False,0.0,0.0,0.0,False,False,155,0,155,False,,,1540.0,25_7_table.csv
+25_8,csv,10.0,True,False,0.0,0.0,0.0,False,False,214,0,214,False,,,2130.0,25_8_table.csv
+25_9,csv,10.0,True,False,0.0,0.0,0.0,False,False,195,0,195,False,,,1940.0,25_9_table.csv
+25_10,csv,10.0,True,False,0.0,0.0,0.0,False,False,228,0,228,False,,,2270.0,25_10_table.csv
+25_11,csv,10.0,True,False,0.0,0.0,0.0,False,False,195,0,195,False,,,1940.0,25_11_table.csv
+25_12,csv,10.0,True,False,0.0,0.0,0.0,False,False,50,0,50,False,,,490.0,25_12_table.csv
+25_13,csv,10.0,True,False,0.0,0.0,0.0,False,False,159,0,159,False,,,1580.0,25_13_table.csv
+25_14,csv,10.0,True,False,0.0,0.0,0.0,False,False,232,0,232,False,,,2310.0,25_14_table.csv
+25_15,csv,10.0,True,False,2.0,2.0,0.14772727272727273,False,False,158,0,176,False,,,1750.0,25_15_table.csv
+25_16,csv,10.0,True,False,1.0,1.0,0.005555555555555556,False,False,179,0,180,False,,,1790.0,25_16_table.csv
+25_17,csv,10.0,True,False,0.0,0.0,0.0,False,False,216,0,216,False,,,2150.0,25_17_table.csv
+25_18,csv,10.0,True,False,0.0,0.0,0.0,False,False,320,0,320,False,,,3190.0,25_18_table.csv
+25_19,csv,10.0,True,False,2.0,2.0,0.01282051282051282,False,False,155,0,156,False,,,1550.0,25_19_table.csv
+25_20,csv,10.0,True,False,0.0,0.0,0.0,False,False,152,0,152,False,,,1510.0,25_20_table.csv
+25_21,csv,10.0,True,False,2.0,2.0,0.030303030303030304,False,False,193,0,198,False,,,1970.0,25_21_table.csv
+25_22,csv,10.0,True,False,2.0,2.0,0.023255813953488372,False,False,169,0,172,False,,,1710.0,25_22_table.csv
+25_23,csv,10.0,True,False,0.0,0.0,0.0,False,False,136,0,136,False,,,1350.0,25_23_table.csv
+25_24,csv,10.0,True,False,0.0,0.0,0.0,False,False,135,0,135,False,,,1340.0,25_24_table.csv
+25_25,csv,10.0,True,False,1.0,1.0,0.031914893617021274,False,False,91,0,94,False,,,930.0,25_25_table.csv
+25_26,csv,10.0,True,False,0.0,0.0,0.0,False,False,173,0,173,False,,,1720.0,25_26_table.csv
+26_1,csv,1.0,True,False,3.0,3.0,0.28,False,False,78,0,100,True,,100-sample segment; graph/table agreement does not establish full journey length.,99.0,26_1_table.csv
+26_2,csv,10.0,True,False,2.0,2.0,0.022727272727272728,False,False,130,0,132,False,,,1310.0,26_2_table.csv
+26_3,csv,10.0,True,False,10.0,10.0,0.08955223880597014,True,False,196,0,201,False,,,2000.0,26_3_table.csv
+26_4,csv,10.0,True,False,4.0,4.0,0.04145077720207254,False,False,188,0,193,False,,,1920.0,26_4_table.csv
+26_5,csv,10.0,True,False,3.0,3.0,0.2037914691943128,False,False,189,0,211,False,,,2100.0,26_5_table.csv
+26_6,csv,10.0,True,False,3.0,3.0,0.056666666666666664,False,False,289,0,300,False,,,2990.0,26_6_table.csv
+26_7,csv,10.0,True,False,7.0,7.0,0.17679558011049723,False,False,163,0,181,False,,,1800.0,26_7_table.csv
+26_8,csv,10.0,True,False,2.0,2.0,0.5151515151515151,False,False,33,0,66,False,,,650.0,26_8_table.csv
+26_9,csv,10.0,True,False,1.0,1.0,0.05069124423963134,False,False,206,0,217,False,,,2160.0,26_9_table.csv
+26_10,csv,10.0,True,False,12.0,12.0,0.12790697674418605,True,False,166,0,172,False,,,1710.0,26_10_table.csv
+26_11,csv,10.0,True,False,5.0,5.0,0.9832985386221295,False,False,223,0,479,False,,,4780.0,26_11_table.csv
+27_1,csv,10.0,True,False,3.0,3.0,1.393162393162393,False,False,28,0,117,False,,,1160.0,27_1_table.csv
+27_2,csv,10.0,True,False,2.0,2.0,0.7037037037037037,False,False,19,0,54,False,,,530.0,27_2_table.csv
+27_3,csv,10.0,True,False,2.0,2.0,0.6842105263157895,False,False,67,0,152,False,,,1510.0,27_3_table.csv
+28_1,csv,10.0,True,False,0.0,0.0,0.0,False,False,67,0,67,False,,,660.0,28_1_table.csv
