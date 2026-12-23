@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cabin CO log viewer</title>
+<meta name="description" content="A dashboard that replays carbon monoxide logs from a car cabin warning prototype. The viewer picks a log, plays it, and sees a car drawing with the cabin and intake readings, the system state, blower and window, above a shared timeline. It also opens a CSV file or reads live lines over USB serial.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#161514);--panel:light-dark(#ffffff,#1f1e1c);--ink:light-dark(#1b1a19,#f0eeea);--soft:light-dark(#605c57,#a8a39b);--line:light-dark(#dcd8d1,#3a3733);
+--cabin:light-dark(#257de0,#338ced);--intake:light-dark(#00987b,#00a888);
+--WARMUP:light-dark(#d3cfc8,#57534d);--NORMAL:light-dark(#9ad8a5,#2f7f40);--WARNING:#fbb315;--MITIGATION:light-dark(#b9abf5,#7763cf);--VERIFICATION:light-dark(#ddd6fc,#4d4386);--ESCALATION:#dc3c3d;--FAULT:light-dark(#1b1a19,#f0eeea);--MIXED:#dc3c3d;
+--state:var(--WARMUP)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}h2{font-size:21px;line-height:1.2}
+.soft{color:var(--soft);font-size:14px}
+button,select,.file{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:92px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:18px 14px}
+header .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.src{font-weight:700;padding:5px 12px;border-radius:4px;background:var(--ink);color:var(--bg)}
+.hero{background:color-mix(in srgb,var(--state) 26%,var(--bg));transition:background .3s}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px 36px;align-items:center;padding-block:18px 22px}
+.hero svg{width:100%;display:block}
+.now{font-size:clamp(34px,5.4vw,58px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.why{margin-top:8px;min-height:3em;max-width:36ch}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:14px 0 0}
+.vals dt{font-size:14px;color:var(--soft);display:flex;gap:7px;align-items:center}
+.vals dt i{width:11px;height:11px;border-radius:50%}
+.vals dd{margin:0;font-size:25px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.car{fill:var(--panel);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.wheel{fill:var(--ink)}.hub{fill:var(--bg)}
+.gas{fill:light-dark(#6b5640,#c9ad8a);transition:opacity .3s}
+.pane{fill:light-dark(#cfe3ea,#4c6670);stroke:var(--ink);stroke-width:3}
+.hole{fill:light-dark(#fffdf5,#0d0d0c);stroke:var(--ink);stroke-width:3}
+.lab{font-size:19px;font-weight:600;fill:var(--ink)}
+.flow{fill:none;stroke:var(--intake);stroke-width:5;stroke-dasharray:10 12;stroke-linecap:round}
+.on .flow{animation:run .7s linear infinite}.on .fan{animation:spin .6s linear infinite;transform-origin:463px 158px}
+@keyframes run{to{stroke-dashoffset:-22}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.why{min-height:0}}
+</style>
+<header><div class="in">
+  <div><h1 id="project">Cabin CO log viewer</h1><p class="soft" id="team"></p></div>
+  <span class="src" id="src">No log loaded</span>
+</div></header>
+
+<section class="hero" id="hero" aria-live="off"><div class="in">
+  <svg viewBox="0 0 640 262" role="img" aria-label="Side view of the car with cabin gas level, blower and window position" id="carsvg">
+    <path class="car" d="M34 206V160Q38 138 86 130L146 66Q158 54 178 54H344Q364 54 380 68L446 130 562 143Q604 149 608 180V206Z"/>
+    <path class="gas" id="gas" opacity="0" d="M104 134 158 76Q166 67 180 67H342Q356 67 368 78L428 134V192H104Z"/>
+    <rect class="hole" x="196" y="78" width="132" height="54" rx="6"/>
+    <clipPath id="cp"><rect x="194.5" y="76.5" width="135" height="57" rx="7"/></clipPath>
+    <g clip-path="url(#cp)"><rect class="pane" id="pane" x="196" y="78" width="132" height="54" rx="6"/></g>
+    <g id="air"><path class="flow" id="flow" d="M452 118Q470 140 440 150T370 164" visibility="hidden"/>
+      <circle cx="463" cy="158" r="19" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+      <g class="fan"><path d="M463 158q-5-15 5-15t-5 15q15-5 15 5t-15-5q5 15-5 15t5-15q-15 5-15-5t15 5" fill="var(--ink)"/></g></g>
+    <circle class="wheel" cx="148" cy="208" r="36"/><circle class="hub" cx="148" cy="208" r="14"/>
+    <circle class="wheel" cx="506" cy="208" r="36"/><circle class="hub" cx="506" cy="208" r="14"/>
+    <circle cx="268" cy="166" r="10" fill="var(--cabin)" stroke="var(--panel)" stroke-width="3"/>
+    <circle cx="452" cy="118" r="10" fill="var(--intake)" stroke="var(--panel)" stroke-width="3"/>
+    <text class="lab" x="286" y="173">Cabin</text>
+    <text class="lab" x="466" y="106">Intake</text>
+    <text class="lab" x="490" y="164" style="font-size:17px">Blower</text>
+    <text class="lab" x="262" y="42" text-anchor="middle" id="wlab">Window</text>
+  </svg>
+  <div>
+    <p class="now" id="state">Waiting</p>
+    <p class="why" id="why">Choose a log, open a CSV file, or connect the device.</p>
+    <dl class="vals">
+      <div><dt><i style="background:var(--cabin)"></i>Cabin CO</dt><dd id="vc">–</dd></div>
+      <div><dt><i style="background:var(--intake)"></i>Intake CO</dt><dd id="vi">–</dd></div>
+      <div><dt>Blower</dt><dd id="vb">–</dd></div>
+      <div><dt>Window</dt><dd id="vw">–</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px 4px}
+.bar select{flex:1 1 260px}.bar select#speed{flex:0 0 auto}
+#seek{flex:1 1 100%;height:32px;accent-color:var(--ink);margin:0;cursor:pointer}
+#clock{font-variant-numeric:tabular-nums;font-weight:700}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file{display:inline-flex;align-items:center;position:relative}
+.file:focus-within{outline:3px solid var(--cabin);outline-offset:2px}
+#msg{padding-block:4px 0;min-height:1.5em}
+.plot{position:relative;margin-top:14px}
+#chart{width:100%;height:432px;display:block;touch-action:pan-y;cursor:crosshair}
+#chart text{fill:var(--soft);font-size:13px}#chart .t{fill:var(--ink);font-weight:600}
+#tip{position:absolute;top:26px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:7px 10px;font-size:13px;line-height:1.45;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px}.key i{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:4px;margin-right:6px}
+</style>
+<main class="in">
+  <div class="bar">
+    <select id="logs" aria-label="Log"></select>
+    <label class="file">Open CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+    <button id="usb">Connect USB</button>
+    <button id="save" hidden>Save recording</button>
+  </div>
+  <p class="soft" id="msg" role="status"></p>
+  <div class="bar" style="padding-top:8px">
+    <button class="main" id="play">Play</button>
+    <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option></select>
+    <span id="clock">0:00</span>
+    <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Time in log">
+  </div>
+  <div class="plot">
+    <div style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline;justify-content:space-between"><h2>Timeline</h2>
+    <div class="key"><span><i style="color:var(--cabin)"></i>Cabin CO</span><span><i style="color:var(--intake)"></i>Intake CO</span><span><i style="color:var(--soft);border-top-style:dashed"></i>70 ppm, fixed-threshold baseline</span></div></div>
+    <svg id="chart" role="img" aria-label="CO readings, state, blower, window and faults over time"></svg>
+    <div id="tip" hidden></div>
+  </div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 44px;margin-block:30px 40px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:13px}th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;padding-right:16px}
+td b{display:inline-block;padding:1px 8px;border-radius:4px;font-size:13px}
+.facts{margin:10px 0 0}.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:700;text-align:right}
+footer{border-top:1px solid var(--line);padding-block:18px 32px}footer p{max-width:72ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){table{font-size:13px}}
+</style>
+  <div class="two">
+    <section><h2>What happened</h2>
+      <table><thead><tr><th>Time</th><th>Change</th><th class="n">Cabin ppm</th><th class="n">Intake ppm</th></tr></thead><tbody id="events"></tbody></table></section>
+    <section><h2>About this log</h2><dl class="facts" id="facts"></dl><p class="soft" id="note" style="margin-top:12px"></p></section>
+  </div>
+</main>
+<footer><div class="in"><p class="soft">Research demonstrator, not a certified safety device. The warning logic runs on the ESP32; this page only displays what the device logged. SIMULATED means generated data or an emulated sensor, BENCH means real sensors on the test bench, and CAR means real sensors during a normal journey. <a id="repo" href="#" style="color:inherit">Source code and raw logs</a></p></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const COLS = ['t_ms','cabin_ppm','intake_ppm','state','blower_pct','window','fault','source','fw'];
+const STATES = ['WARMUP','NORMAL','WARNING','MITIGATION','VERIFICATION','ESCALATION','FAULT'];
+const WINDOWS = {CLOSED:0, OPENING:.5, OPEN:1, CLOSING:.5, UNKNOWN:0};
+const SOURCES = ['SIMULATED','BENCH','CAR'];
+const WHY = {
+  WARMUP:'The CO sensors are warming up. Readings are not used yet.',
+  NORMAL:'Both the level and the trend are below the warning rule.',
+  WARNING:'The warning rule has been met. Ventilation starts next.',
+  MITIGATION:'Ventilation is working according to where the CO comes from.',
+  VERIFICATION:'Checking whether ventilation really lowered the cabin CO.',
+  ESCALATION:'CO is still high. Stop the vehicle and get out.',
+  FAULT:'A sensor or actuator failed its check. This is never treated as safe.'};
+const GAP_S = 3, BASELINE_PPM = 70, LIVE_VIEW_S = 600;
+let rows = [], bad = 0, pos = 0, playing = false, live = null, meta = {}, geo = null;
+
+const ink = s => ['ESCALATION','FAULT'].includes(s) ? (s === 'FAULT' ? 'var(--bg)' : '#fff') : s === 'WARNING' ? '#1b1a19' : 'var(--ink)';
+const clock = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const ppm = v => v == null ? 'No data' : v.toFixed(1) + ' ppm';
+const nice = s => s.charAt(0) + s.slice(1).toLowerCase().replaceAll('_',' ');
+
+function parseLine(line) {
+  const p = line.trim().split(',').map(x => x.trim());
+  if (p.length !== COLS.length || !/^\d+$/.test(p[0])) return null;
+  const num = x => x === '' ? null : Number(x);
+  const r = {t:Number(p[0])/1000, c:num(p[1]), i:num(p[2]), state:p[3], blower:Number(p[4]), window:p[5], fault:p[6], source:p[7], fw:p[8]};
+  const ok = (r.c === null || (Number.isFinite(r.c) && r.c >= 0)) && (r.i === null || (Number.isFinite(r.i) && r.i >= 0))
+    && STATES.includes(r.state) && r.blower >= 0 && r.blower <= 100 && r.window in WINDOWS && r.fault && SOURCES.includes(r.source) && r.fw;
+  return ok ? r : null;
+}
+
+function parseCsv(text) {
+  const lines = text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length || lines[0].replace(/\s/g,'') !== COLS.join(',')) throw new Error('The first line must be: ' + COLS.join(','));
+  const out = []; let skipped = 0;
+  for (const l of lines.slice(1)) {
+    const r = parseLine(l);
+    if (r && (!out.length || r.t >= out.at(-1).t)) out.push(r); else skipped++;
+  }
+  if (!out.length) throw new Error('No valid data rows were found.');
+  return {out, skipped};
+}
+
+const sourceOf = rs => { const s = [...new Set(rs.map(r => r.source))]; return s.length > 1 ? 'MIXED' : s[0]; };
+
+function show(newRows, skipped, info) {
+  rows = newRows; bad = skipped; meta = info; pos = 0;
+  $('seek').max = rows.length - 1;
+  $('save').hidden = !live;
+  refresh(); setPos(info.start ?? 0);
+}
+
+function refresh() {
+  const s = sourceOf(rows);
+  $('src').textContent = {SIMULATED:'SIMULATED CO data', BENCH:'BENCH data, real sensors', CAR:'CAR data, real sensors', MIXED:'MIXED sources, split this log'}[s];
+  $('src').style.background = s === 'MIXED' ? 'var(--MIXED)' : '';
+  const t0 = rows[0].t, body = $('events'); body.textContent = '';
+  let prev = null;
+  for (const r of rows) {
+    const parts = [];
+    if (!prev || r.state !== prev.state) parts.push(['b', r.state]);
+    if (prev) {
+      if (r.blower !== prev.blower) parts.push(['s', r.blower ? `Blower on, ${r.blower}%` : 'Blower off']);
+      if (r.window !== prev.window) parts.push(['s', 'Window ' + r.window.toLowerCase()]);
+    }
+    if (r.fault !== (prev ? prev.fault : 'NONE')) parts.push(['s', r.fault === 'NONE' ? 'Fault cleared' : 'Fault: ' + nice(r.fault)]);
+    if (parts.length) {
+      const tr = body.insertRow(), cell = x => { const c = tr.insertCell(); if (x != null) c.textContent = x; return c; };
+      cell(clock(r.t - t0)); const ch = cell();
+      parts.forEach(([k, x], n) => {
+        if (n) ch.append(' ');
+        const e = document.createElement(k === 'b' ? 'b' : 'span'); e.textContent = x + (k === 's' && n < parts.length - 1 ? ',' : '');
+        if (k === 'b') { e.style.background = `var(--${x})`; e.style.color = ink(x); }
+        ch.append(e);
+      });
+      cell(r.c == null ? '–' : r.c.toFixed(1)).className = 'n'; cell(r.i == null ? '–' : r.i.toFixed(1)).className = 'n';
+    }
+    prev = r;
+  }
+  const max = k => { const v = rows.map(r => r[k]).filter(x => x != null); return v.length ? Math.max(...v).toFixed(1) + ' ppm' : 'No data'; };
+  let gaps = 0; for (let n = 1; n < rows.length; n++) if (rows[n].t - rows[n-1].t > GAP_S) gaps++;
+  const w = rows.find(r => r.state === 'WARNING'), base = firstBaseline();
+  const facts = [['Data source', s], ['Firmware', [...new Set(rows.map(r => r.fw))].join(', ')], ['Length', clock(rows.at(-1).t - t0)],
+    ['Highest cabin CO', max('c')], ['Highest intake CO', max('i')],
+    ['First warning', w ? clock(w.t - t0) : 'None'], ['70 ppm for over 30 s', base == null ? 'Not reached' : clock(base - t0)],
+    [`Gaps over ${GAP_S} s`, gaps], ['Rejected lines', bad]];
+  $('facts').textContent = '';
+  for (const [a, b] of facts) { const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; d.append(x, y); $('facts').append(d); }
+  $('note').textContent = meta.note || '';
+  draw();
+}
+
+// Time at which the fixed-threshold baseline would warn: cabin CO at or above 70 ppm for more than 30 s.
+function firstBaseline() {
+  let from = null;
+  for (const r of rows) {
+    if (r.c != null && r.c >= BASELINE_PPM) { from ??= r.t; if (r.t - from > 30) return r.t; } else from = null;
+  }
+  return null;
+}
+
+function setPos(n) {
+  if (!rows.length) return;
+  pos = Math.max(0, Math.min(rows.length - 1, Math.round(n)));
+  const r = rows[pos];
+  $('seek').value = pos; $('clock').textContent = `${clock(r.t - rows[0].t)} of ${clock(rows.at(-1).t - rows[0].t)}`;
+  $('state').textContent = nice(r.state);
+  $('why').textContent = WHY[r.state] + (r.fault !== 'NONE' ? ' Fault: ' + nice(r.fault) + '.' : '');
+  $('hero').style.setProperty('--state', `var(--${r.state})`);
+  $('vc').textContent = ppm(r.c); $('vi').textContent = ppm(r.i);
+  $('vb').textContent = r.blower ? r.blower + '%' : 'Off'; $('vw').textContent = nice(r.window);
+  $('gas').setAttribute('opacity', r.c == null ? 0 : Math.min(.8, r.c / 110).toFixed(2));
+  $('pane').setAttribute('y', 78 + 46 * WINDOWS[r.window]);
+  $('wlab').textContent = 'Window ' + r.window.toLowerCase();
+  $('air').classList.toggle('on', r.blower > 0); $('flow').setAttribute('visibility', r.blower > 0 ? 'visible' : 'hidden');
+  if (geo) { const h = $('head'); if (h) { const x = geo.x(r.t); h.setAttribute('x1', x); h.setAttribute('x2', x); } }
+}
+
+function draw() {
+  const svg = $('chart'), W = svg.clientWidth; if (!W || !rows.length) return;
+  const L = 40, R = W - 10, top = 24, bot = 246, end = rows.at(-1).t;
+  const view = live ? rows.filter(r => r.t >= end - LIVE_VIEW_S) : rows;
+  const t0 = view[0].t, t1 = Math.max(view.at(-1).t, t0 + 1), z = rows[0].t;
+  const peak = Math.max(BASELINE_PPM * 1.15, ...view.flatMap(r => [r.c ?? 0, r.i ?? 0]));
+  const step = [20, 25, 50, 100, 200].find(s => peak / s <= 5) || 250, ymax = Math.ceil(peak / step) * step;
+  const x = t => L + (t - t0) / (t1 - t0) * (R - L), y = v => bot - v / ymax * (bot - top);
+  geo = {x, t0, t1, L, R, view};
+  const o = [];
+  for (let v = 0; v <= ymax; v += step) o.push(`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+  o.push(`<text x="0" y="13">ppm</text>`);
+  const s = sourceOf(view), mark = s === 'SIMULATED' ? 'SIMULATED CO DATA' : s === 'MIXED' ? 'MIXED SOURCES' : '';
+  if (mark) o.push(`<text x="${(L+R)/2}" y="${(top+bot)/2+12}" text-anchor="middle" style="font-size:${Math.min(46,(R-L)/12)}px;font-weight:800;opacity:.34;fill:var(--soft)">${mark}</text>`);
+  o.push(`<line x1="${L}" x2="${R}" y1="${y(BASELINE_PPM)}" y2="${y(BASELINE_PPM)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
+  for (const [k, col] of [['i','--intake'],['c','--cabin']]) {
+    let d = '', pen = false, last = null;
+    for (const r of view) {
+      if (r[k] == null) { pen = false; continue; }
+      if (last && r.t - last > GAP_S) pen = false;
+      d += `${pen ? 'L' : 'M'}${x(r.t).toFixed(1)} ${y(r[k]).toFixed(1)}`; pen = true; last = r.t;
+    }
+    o.push(`<path d="${d}" fill="none" stroke="var(${col})" stroke-width="2.25" stroke-linejoin="round"/>`);
+  }
+  const lane = (key, title, yy, h, paint) => {
+    o.push(`<text class="t" x="${L}" y="${yy-5}">${title}</text><rect x="${L}" y="${yy}" width="${R-L}" height="${h}" fill="var(--line)" opacity=".35"/>`);
+    let a = 0;
+    for (let n = 1; n <= view.length; n++) if (n === view.length || view[n][key] !== view[a][key]) {
+      const xa = x(view[a].t), xb = n === view.length ? R : x(view[n].t), p = paint(view[a][key]);
+      if (p) {
+        o.push(`<rect x="${xa}" y="${yy}" width="${Math.max(1.5, xb-xa-1)}" height="${h}" fill="${p.fill}"/>`);
+        if (p.label && xb - xa > p.label.length * 7.6 + 8) o.push(`<text x="${xa+6}" y="${yy+h/2+4.5}" style="fill:${p.ink};font-weight:600;font-size:12px">${p.label}</text>`);
+      }
+      a = n;
+    }
+  };
+  lane('state', 'State', 290, 24, v => ({fill:`var(--${v})`, ink:ink(v), label:nice(v)}));
+  lane('blower', 'Blower', 334, 14, v => v ? {fill:'var(--soft)'} : null);
+  lane('window', 'Window', 368, 14, v => v === 'CLOSED' ? null : {fill:v === 'OPEN' ? 'var(--soft)' : 'var(--line)'});
+  lane('fault', 'Fault', 402, 14, v => v === 'NONE' ? null : {fill:'var(--ESCALATION)'});
+  const tick = [10, 30, 60, 120, 300, 600, 1200, 1800, 3600].find(q => (t1 - t0) / q <= W / 90) || 7200;
+  for (let q = Math.ceil((t0 - z) / tick) * tick; q <= t1 - z; q += tick) o.push(`<text x="${Math.min(R-12, x(q+z))}" y="${bot+17}" text-anchor="middle">${clock(q)}</text>`);
+  o.push(`<line id="head" y1="${top}" y2="416" stroke="var(--ink)" stroke-width="1.5"/>`);
+  svg.innerHTML = o.join('');
+  setPos(pos);
+}
+
+function nearest(ev) {
+  const b = $('chart').getBoundingClientRect(), t = geo.t0 + Math.max(0, Math.min(1, (ev.clientX - b.left - geo.L) / (geo.R - geo.L))) * (geo.t1 - geo.t0);
+  let lo = 0, hi = rows.length - 1;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (rows[m].t < t) lo = m + 1; else hi = m; }
+  return lo;
+}
+let drag = false;
+$('chart').addEventListener('pointerdown', e => { if (!geo) return; drag = true; stop(); setPos(nearest(e)); });
+addEventListener('pointerup', () => drag = false);
+$('chart').addEventListener('pointermove', e => {
+  if (!geo) return; const n = nearest(e), r = rows[n]; if (drag) setPos(n);
+  const tip = $('tip'); tip.hidden = false; tip.textContent = '';
+  for (const l of [`${clock(r.t - rows[0].t)}  ${nice(r.state)}`, 'Cabin ' + ppm(r.c), 'Intake ' + ppm(r.i)]) { const d = document.createElement('div'); d.textContent = l; tip.append(d); }
+  const px = geo.x(r.t); tip.style.left = Math.max(0, px + 14 + tip.offsetWidth > $('chart').clientWidth ? px - tip.offsetWidth - 14 : px + 14) + 'px';
+});
+$('chart').addEventListener('pointerleave', () => $('tip').hidden = true);
+
+let clockAt = 0, tPlay = 0;
+function stop() { playing = false; $('play').textContent = 'Play'; }
+function frame(now) {
+  if (!playing) return;
+  tPlay += (now - clockAt) / 1000 * Number($('speed').value); clockAt = now;
+  let n = pos; while (n < rows.length - 1 && rows[n+1].t <= tPlay) n++;
+  if (n !== pos) setPos(n);
+  if (pos >= rows.length - 1) return stop();
+  requestAnimationFrame(frame);
+}
+$('play').onclick = () => {
+  if (playing) return stop();
+  if (!rows.length || live) return;
+  if (pos >= rows.length - 1) setPos(0);
+  playing = true; $('play').textContent = 'Pause'; clockAt = performance.now(); tPlay = rows[pos].t; requestAnimationFrame(frame);
+};
+$('seek').oninput = e => { stop(); setPos(Number(e.target.value)); };
+
+const say = t => $('msg').textContent = t;
+let manifest = {logs:[]};
+async function loadLog(n) {
+  const m = manifest.logs[n]; if (!m) return;
+  stop(); await disconnect();
+  try {
+    const res = await fetch(m.file); if (!res.ok) throw new Error(`${m.file} could not be loaded (${res.status}).`);
+    const {out, skipped} = parseCsv(await res.text());
+    const firstWarn = out.findIndex(r => ['WARNING','FAULT'].includes(r.state));
+    show(out, skipped, {note:m.note, start:firstWarn < 0 ? 0 : Math.min(out.length - 1, firstWarn + 20)}); say('');
+  } catch (err) { say(err.message); }
+}
+$('logs').onchange = e => loadLog(Number(e.target.value));
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  stop(); await disconnect();
+  try { const {out, skipped} = parseCsv(await f.text()); show(out, skipped, {note:'Opened from this computer: ' + f.name}); say(''); }
+  catch (err) { say(`${f.name}: ${err.message}`); }
+  e.target.value = '';
+};
+
+async function disconnect() {
+  if (!live) return;
+  const l = live; live = null; $('usb').textContent = 'Connect USB'; $('play').disabled = $('seek').disabled = false;
+  try { await l.reader.cancel(); } catch {}
+  try { await l.done; } catch {}
+  try { await l.port.close(); } catch {}
+}
+function addLive(line) {
+  if (!live) return;
+  const r = parseLine(line); if (!r) { if (/^\d+,/.test(line.trim())) bad++; return; }
+  if (rows.length && r.t < rows.at(-1).t) {
+    if (rows.length > 10) { disconnect().then(() => say('The device restarted, so this recording was closed. Save it, then connect again.')); return; }
+    rows = []; bad = 0;
+  }
+  rows.push(r); $('seek').max = rows.length - 1; pos = rows.length - 1; $('save').hidden = false; refresh();
+}
+$('usb').onclick = async () => {
+  if (live) { await disconnect(); say('Disconnected. Save the recording before opening another log.'); return; }
+  if (!('serial' in navigator)) { say('Live mode needs Web Serial, for example Chrome or Edge on a laptop. Saved logs work in every browser.'); return; }
+  let port;
+  try { port = await navigator.serial.requestPort(); await port.open({baudRate:115200}); }
+  catch (err) { say(err.name === 'NotFoundError' ? 'No device was selected.' : 'The port could not be opened. Close the Arduino Serial Monitor and try again.'); return; }
+  stop(); rows = []; bad = 0; meta = {note:'Live recording over USB.'};
+  $('usb').textContent = 'Disconnect'; $('play').disabled = $('seek').disabled = true; say('Connected. Waiting for the first valid line.');
+  const dec = new TextDecoder(), reader = port.readable.getReader(); let buf = '', first = true;
+  live = {port, reader};
+  live.done = (async () => {
+    try {
+      for (;;) {
+        const {value, done} = await reader.read(); if (done) break;
+        buf += dec.decode(value, {stream:true}); const parts = buf.split('\n'); buf = parts.pop();
+        for (const p of parts) { addLive(p); if (first && rows.length) { first = false; say('Receiving live data.'); } }
+      }
+    } catch { say('The connection was lost. The recording up to this point is kept.'); }
+    finally { reader.releaseLock(); }
+  })();
+};
+$('save').onclick = () => {
+  const f = v => v == null ? '' : v;
+  const csv = [COLS.join(','), ...rows.map(r => [Math.round(r.t*1000), f(r.c), f(r.i), r.state, r.blower, r.window, r.fault, r.source, r.fw].join(','))].join('\n') + '\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  a.download = `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${sourceOf(rows).toLowerCase()}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
+const sizeWatch = new ResizeObserver(() => draw()); sizeWatch.observe($('chart'));
+(async () => {
+  try {
+    manifest = await (await fetch('data/manifest.json')).json();
+    if (manifest.project) $('project').textContent = manifest.project;
+    $('team').textContent = manifest.team || '';
+    if (/^https:\/\//.test(manifest.repo || '')) $('repo').href = manifest.repo;
+    manifest.logs.forEach((m, n) => $('logs').add(new Option(m.title, n)));
+    await loadLog(0);
+  } catch { $('logs').hidden = true; say('No log list was found. Open a CSV file to start.'); }
+})();
+}
+</script>
+</body>
+</html>
