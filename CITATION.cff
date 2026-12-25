@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Fail-Safe, Trend-Aware CO Warning with MYOSA-Verified Staged Ventilation for Vehicle Cabins"
+type: software
+authors:
+  - given-names: "Muhammad Ihsan Bima"
+    family-names: "Darmawansyah"
+    affiliation: "Universitas Udayana"
+  - given-names: "Ngakan Gede Oka"
+    family-names: "Darmawan"
+    affiliation: "Universitas Udayana"
+  - given-names: "Nyoman Andrika Wiswananda"
+    family-names: "Kusuma"
+    affiliation: "Universitas Udayana"
+  - given-names: "I Putu Gede Melvin Nugraha"
+    family-names: "Pribadi"
+    affiliation: "Universitas Udayana"
+license: MIT
+repository-code: "https://github.com/darmawansyah-it/myosa-cabin-co-warning"
+version: "1.0.0"
+date-released: "2027-01-08"
